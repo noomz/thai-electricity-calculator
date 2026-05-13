@@ -1,0 +1,20 @@
+{
+  "name": "Small Business 2.1.2 (<22 kV), 1000 kWh, May 2026",
+  "description": "Small business hitting all 3 brackets, heavy 600 kWh in top tier",
+  "input": {
+    "tariff": "2.1.2",
+    "units_kwh": 1000,
+    "year_be": 2569,
+    "month": 5
+  },
+  "expected": {
+    "energy_charge_thb": 4195.73,
+    "service_charge_thb": 46.16,
+    "ft_charge_thb": 162.3,
+    "base_thb": 4241.89,
+    "subtotal_pre_vat_thb": 4404.19,
+    "vat_thb": 308.2933,
+    "total_thb": 4712.4833,
+    "total_rounded_thb": 4712.48
+  }
+}

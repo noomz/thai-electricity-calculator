@@ -1,0 +1,20 @@
+{
+  "name": "Residential 1.1.1, 50 kWh, May 2026",
+  "description": "Mid-range residential usage spanning 4 progressive brackets",
+  "input": {
+    "tariff": "1.1.1",
+    "units_kwh": 50,
+    "year_be": 2569,
+    "month": 5
+  },
+  "expected": {
+    "energy_charge_thb": 151.8745,
+    "service_charge_thb": 8.19,
+    "ft_charge_thb": 8.115,
+    "base_thb": 160.0645,
+    "subtotal_pre_vat_thb": 168.1795,
+    "vat_thb": 11.772565,
+    "total_thb": 179.952065,
+    "total_rounded_thb": 179.95
+  }
+}

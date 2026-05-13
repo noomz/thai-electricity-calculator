@@ -1,0 +1,20 @@
+{
+  "name": "Residential 1.1.1, 25 kWh, May 2026",
+  "description": "Low usage hitting only first 2 brackets exactly",
+  "input": {
+    "tariff": "1.1.1",
+    "units_kwh": 25,
+    "year_be": 2569,
+    "month": 5
+  },
+  "expected": {
+    "energy_charge_thb": 65.114,
+    "service_charge_thb": 8.19,
+    "ft_charge_thb": 4.0575,
+    "base_thb": 73.304,
+    "subtotal_pre_vat_thb": 77.3615,
+    "vat_thb": 5.4153050,
+    "total_thb": 82.7768050,
+    "total_rounded_thb": 82.78
+  }
+}

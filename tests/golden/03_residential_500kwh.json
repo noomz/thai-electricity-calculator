@@ -1,0 +1,20 @@
+{
+  "name": "Residential 1.1.1, 500 kWh, May 2026",
+  "description": "Heavy residential usage hitting all 7 brackets up to 100 units in top bracket",
+  "input": {
+    "tariff": "1.1.1",
+    "units_kwh": 500,
+    "year_be": 2569,
+    "month": 5
+  },
+  "expected": {
+    "energy_charge_thb": 2016.5345,
+    "service_charge_thb": 8.19,
+    "ft_charge_thb": 81.15,
+    "base_thb": 2024.7245,
+    "subtotal_pre_vat_thb": 2105.8745,
+    "vat_thb": 147.411215,
+    "total_thb": 2253.285715,
+    "total_rounded_thb": 2253.29
+  }
+}

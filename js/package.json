@@ -1,0 +1,43 @@
+{
+  "name": "@noomz/thai-electricity-calculator",
+  "version": "0.1.0",
+  "description": "Thai electricity bill calculator — ERC tariff rates, FT adjustments, VAT, TOU schedule. Multi-language project (Go + JS).",
+  "type": "module",
+  "main": "./src/index.js",
+  "exports": {
+    ".": "./src/index.js"
+  },
+  "files": [
+    "src/",
+    "data/",
+    "README.md"
+  ],
+  "scripts": {
+    "test": "node --test test/*.test.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "keywords": [
+    "thailand",
+    "electricity",
+    "pea",
+    "mea",
+    "erc",
+    "tariff",
+    "bill",
+    "calculator",
+    "tou"
+  ],
+  "license": "MIT",
+  "author": "noomz",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/noomz/thai-electricity-calculator.git",
+    "directory": "js"
+  },
+  "bugs": {
+    "url": "https://github.com/noomz/thai-electricity-calculator/issues"
+  },
+  "homepage": "https://github.com/noomz/thai-electricity-calculator#readme"
+}
