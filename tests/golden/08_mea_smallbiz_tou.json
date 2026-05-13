@@ -1,0 +1,25 @@
+{
+  "name": "MEA Small Business 2.2.2 TOU (<12 kV), 300 peak + 700 off-peak, May 2026",
+  "description": "TOU billing on MEA grid — same peak/off rates as PEA, but service charge 33.29 (not 46.16)",
+  "input": {
+    "utility": "MEA",
+    "tariff": "2.2.2",
+    "tou_input": {
+      "peak_kwh": 300,
+      "off_peak_kwh": 700,
+      "holiday_kwh": 0
+    },
+    "year_be": 2569,
+    "month": 5
+  },
+  "expected": {
+    "energy_charge_thb": 3585.29,
+    "service_charge_thb": 33.29,
+    "ft_charge_thb": 162.3,
+    "base_thb": 3618.58,
+    "subtotal_pre_vat_thb": 3780.88,
+    "vat_thb": 264.6616,
+    "total_thb": 4045.5416,
+    "total_rounded_thb": 4045.54
+  }
+}

@@ -2,6 +2,7 @@
   "name": "Residential 1.1.1, 50 kWh, May 2026",
   "description": "Mid-range residential usage spanning 4 progressive brackets",
   "input": {
+    "utility": "PEA",
     "tariff": "1.1.1",
     "units_kwh": 50,
     "year_be": 2569,

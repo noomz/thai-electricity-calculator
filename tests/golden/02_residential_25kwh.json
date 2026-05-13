@@ -2,6 +2,7 @@
   "name": "Residential 1.1.1, 25 kWh, May 2026",
   "description": "Low usage hitting only first 2 brackets exactly",
   "input": {
+    "utility": "PEA",
     "tariff": "1.1.1",
     "units_kwh": 25,
     "year_be": 2569,
@@ -13,8 +14,8 @@
     "ft_charge_thb": 4.0575,
     "base_thb": 73.304,
     "subtotal_pre_vat_thb": 77.3615,
-    "vat_thb": 5.4153050,
-    "total_thb": 82.7768050,
+    "vat_thb": 5.415305,
+    "total_thb": 82.776805,
     "total_rounded_thb": 82.78
   }
 }

@@ -1,6 +1,6 @@
 {
   "name": "@noomz/thai-electricity-calculator",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Thai electricity bill calculator — ERC tariff rates, FT adjustments, VAT, TOU schedule. Multi-language project (Go + JS).",
   "type": "module",
   "main": "./src/index.js",

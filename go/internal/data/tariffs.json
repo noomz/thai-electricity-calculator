@@ -1,94 +1,11 @@
 {
-  "$schema_version": "1.0.0",
+  "$schema_version": "2.0.0",
   "data_source_primary": "Energy Regulatory Commission of Thailand (ERC / กกพ.) — official tariff notifications (ประกาศ กกพ. เรื่อง อัตราค่าไฟฟ้า)",
   "data_source_primary_url": "https://www.erc.or.th",
-  "data_source_secondary": "Cross-verified against PEA bill estimator at https://eservice.pea.co.th/EstimateBill/ — numerical values only; no code or UI content copied",
+  "data_source_secondary": "Cross-verified against PEA bill estimator (https://eservice.pea.co.th/EstimateBill/) and MEA tariff schedule (https://www.mea.or.th/our-services/tariff-calculation/other) — numerical values only",
   "legal_basis": "Tariff rates set by ERC notifications are official regulatory documents excluded from copyright protection under Thai Copyright Act B.E. 2537, §7(3)",
   "data_license": "CC0-1.0 — regulatory facts in the public domain",
   "vat": 0.07,
-  "discount_3pct_threshold_thb": null,
-  "tariffs": {
-    "1.1.1": {
-      "name_en": "Residential Service — Normal Tariff (Progressive Rate, base usage ≤150 kWh/month)",
-      "name_th": "บ้านอยู่อาศัย อัตราปกติ (ผู้ใช้ไฟไม่เกิน 150 หน่วย/เดือน)",
-      "category": "residential",
-      "metering": "energy_only",
-      "voltage_class": "low",
-      "service_charge_thb_per_month": 8.19,
-      "energy_brackets": [
-        {"to_kwh": 15,    "rate_thb_per_kwh": 2.3488},
-        {"to_kwh": 25,    "rate_thb_per_kwh": 2.9882},
-        {"to_kwh": 35,    "rate_thb_per_kwh": 3.2405},
-        {"to_kwh": 100,   "rate_thb_per_kwh": 3.6237},
-        {"to_kwh": 150,   "rate_thb_per_kwh": 3.7171},
-        {"to_kwh": 400,   "rate_thb_per_kwh": 4.2218},
-        {"to_kwh": null,  "rate_thb_per_kwh": 4.4217}
-      ]
-    },
-    "1.1.2": {
-      "name_en": "Residential Service — Normal Tariff (Progressive Rate, base usage >150 kWh/month)",
-      "name_th": "บ้านอยู่อาศัย อัตราปกติ (ผู้ใช้ไฟเกิน 150 หน่วย/เดือน)",
-      "category": "residential",
-      "metering": "energy_only",
-      "voltage_class": "low",
-      "service_charge_thb_per_month": 24.62,
-      "energy_brackets": [
-        {"to_kwh": 150,  "rate_thb_per_kwh": 3.2484},
-        {"to_kwh": 400,  "rate_thb_per_kwh": 4.2218},
-        {"to_kwh": null, "rate_thb_per_kwh": 4.4217}
-      ]
-    },
-    "2.1.1": {
-      "name_en": "Small General Service — Normal Tariff (22-33 kV)",
-      "name_th": "กิจการขนาดเล็ก อัตราปกติ (แรงดัน 22-33 kV)",
-      "category": "small_business",
-      "metering": "energy_only",
-      "voltage_class": "medium",
-      "service_charge_thb_per_month": 312.24,
-      "energy_brackets": [
-        {"to_kwh": null, "rate_thb_per_kwh": 3.9086}
-      ]
-    },
-    "2.1.2": {
-      "name_en": "Small General Service — Normal Tariff (<22 kV)",
-      "name_th": "กิจการขนาดเล็ก อัตราปกติ (แรงดันต่ำกว่า 22 kV)",
-      "category": "small_business",
-      "metering": "energy_only",
-      "voltage_class": "low",
-      "service_charge_thb_per_month": 46.16,
-      "energy_brackets": [
-        {"to_kwh": 150,  "rate_thb_per_kwh": 3.2484},
-        {"to_kwh": 400,  "rate_thb_per_kwh": 4.2218},
-        {"to_kwh": null, "rate_thb_per_kwh": 4.4217}
-      ]
-    },
-    "2.2.1": {
-      "name_en": "Small General Service — TOU Tariff (22-33 kV)",
-      "name_th": "กิจการขนาดเล็ก อัตรา TOU (แรงดัน 22-33 kV)",
-      "category": "small_business",
-      "metering": "tou",
-      "voltage_class": "medium",
-      "service_charge_thb_per_month": 312.24,
-      "tou_rates": {
-        "peak_thb_per_kwh": 5.1135,
-        "off_peak_thb_per_kwh": 2.6037,
-        "holiday_thb_per_kwh": 2.6037
-      }
-    },
-    "2.2.2": {
-      "name_en": "Small General Service — TOU Tariff (<22 kV)",
-      "name_th": "กิจการขนาดเล็ก อัตรา TOU (แรงดันต่ำกว่า 22 kV)",
-      "category": "small_business",
-      "metering": "tou",
-      "voltage_class": "low",
-      "service_charge_thb_per_month": 46.16,
-      "tou_rates": {
-        "peak_thb_per_kwh": 5.7982,
-        "off_peak_thb_per_kwh": 2.6369,
-        "holiday_thb_per_kwh": 2.6369
-      }
-    }
-  },
   "tou_schedule": {
     "timezone": "Asia/Bangkok",
     "peak": {
@@ -98,5 +15,193 @@
     },
     "off_peak": "all other hours",
     "holiday": "off_peak rate applies on national public holidays"
+  },
+  "utilities": {
+    "PEA": {
+      "name_en": "Provincial Electricity Authority",
+      "name_th": "การไฟฟ้าส่วนภูมิภาค",
+      "service_area_en": "All Thailand except Bangkok metropolitan area",
+      "service_area_th": "ทุกจังหวัด ยกเว้น กรุงเทพมหานคร นนทบุรี สมุทรปราการ",
+      "voltage_thresholds": {
+        "medium_kv_min": 22,
+        "medium_kv_max": 33,
+        "low_kv_max": 22
+      },
+      "tariffs": {
+        "1.1.1": {
+          "name_en": "Residential Service — Normal Tariff (Progressive Rate, base usage ≤150 kWh/month)",
+          "name_th": "บ้านอยู่อาศัย อัตราปกติ (ผู้ใช้ไฟไม่เกิน 150 หน่วย/เดือน)",
+          "category": "residential",
+          "metering": "energy_only",
+          "voltage_class": "low",
+          "service_charge_thb_per_month": 8.19,
+          "energy_brackets": [
+            {"to_kwh": 15,    "rate_thb_per_kwh": 2.3488},
+            {"to_kwh": 25,    "rate_thb_per_kwh": 2.9882},
+            {"to_kwh": 35,    "rate_thb_per_kwh": 3.2405},
+            {"to_kwh": 100,   "rate_thb_per_kwh": 3.6237},
+            {"to_kwh": 150,   "rate_thb_per_kwh": 3.7171},
+            {"to_kwh": 400,   "rate_thb_per_kwh": 4.2218},
+            {"to_kwh": null,  "rate_thb_per_kwh": 4.4217}
+          ]
+        },
+        "1.1.2": {
+          "name_en": "Residential Service — Normal Tariff (Progressive Rate, base usage >150 kWh/month)",
+          "name_th": "บ้านอยู่อาศัย อัตราปกติ (ผู้ใช้ไฟเกิน 150 หน่วย/เดือน)",
+          "category": "residential",
+          "metering": "energy_only",
+          "voltage_class": "low",
+          "service_charge_thb_per_month": 24.62,
+          "energy_brackets": [
+            {"to_kwh": 150,  "rate_thb_per_kwh": 3.2484},
+            {"to_kwh": 400,  "rate_thb_per_kwh": 4.2218},
+            {"to_kwh": null, "rate_thb_per_kwh": 4.4217}
+          ]
+        },
+        "2.1.1": {
+          "name_en": "Small General Service — Normal Tariff (22-33 kV)",
+          "name_th": "กิจการขนาดเล็ก อัตราปกติ (แรงดัน 22-33 kV)",
+          "category": "small_business",
+          "metering": "energy_only",
+          "voltage_class": "medium",
+          "service_charge_thb_per_month": 312.24,
+          "energy_brackets": [
+            {"to_kwh": null, "rate_thb_per_kwh": 3.9086}
+          ]
+        },
+        "2.1.2": {
+          "name_en": "Small General Service — Normal Tariff (<22 kV)",
+          "name_th": "กิจการขนาดเล็ก อัตราปกติ (แรงดันต่ำกว่า 22 kV)",
+          "category": "small_business",
+          "metering": "energy_only",
+          "voltage_class": "low",
+          "service_charge_thb_per_month": 46.16,
+          "energy_brackets": [
+            {"to_kwh": 150,  "rate_thb_per_kwh": 3.2484},
+            {"to_kwh": 400,  "rate_thb_per_kwh": 4.2218},
+            {"to_kwh": null, "rate_thb_per_kwh": 4.4217}
+          ]
+        },
+        "2.2.1": {
+          "name_en": "Small General Service — TOU Tariff (22-33 kV)",
+          "name_th": "กิจการขนาดเล็ก อัตรา TOU (แรงดัน 22-33 kV)",
+          "category": "small_business",
+          "metering": "tou",
+          "voltage_class": "medium",
+          "service_charge_thb_per_month": 312.24,
+          "tou_rates": {
+            "peak_thb_per_kwh": 5.1135,
+            "off_peak_thb_per_kwh": 2.6037,
+            "holiday_thb_per_kwh": 2.6037
+          }
+        },
+        "2.2.2": {
+          "name_en": "Small General Service — TOU Tariff (<22 kV)",
+          "name_th": "กิจการขนาดเล็ก อัตรา TOU (แรงดันต่ำกว่า 22 kV)",
+          "category": "small_business",
+          "metering": "tou",
+          "voltage_class": "low",
+          "service_charge_thb_per_month": 46.16,
+          "tou_rates": {
+            "peak_thb_per_kwh": 5.7982,
+            "off_peak_thb_per_kwh": 2.6369,
+            "holiday_thb_per_kwh": 2.6369
+          }
+        }
+      }
+    },
+    "MEA": {
+      "name_en": "Metropolitan Electricity Authority",
+      "name_th": "การไฟฟ้านครหลวง",
+      "service_area_en": "Bangkok, Nonthaburi, Samut Prakan",
+      "service_area_th": "กรุงเทพมหานคร นนทบุรี สมุทรปราการ",
+      "voltage_thresholds": {
+        "medium_kv_min": 12,
+        "medium_kv_max": 24,
+        "low_kv_max": 12
+      },
+      "tariffs": {
+        "1.1.1": {
+          "name_en": "Residential Service — Normal Tariff (Progressive Rate, base usage ≤150 kWh/month)",
+          "name_th": "บ้านอยู่อาศัย อัตราปกติ (ผู้ใช้ไฟไม่เกิน 150 หน่วย/เดือน)",
+          "category": "residential",
+          "metering": "energy_only",
+          "voltage_class": "low",
+          "service_charge_thb_per_month": 8.19,
+          "energy_brackets": [
+            {"to_kwh": 15,    "rate_thb_per_kwh": 2.3488},
+            {"to_kwh": 25,    "rate_thb_per_kwh": 2.9882},
+            {"to_kwh": 35,    "rate_thb_per_kwh": 3.2405},
+            {"to_kwh": 100,   "rate_thb_per_kwh": 3.6237},
+            {"to_kwh": 150,   "rate_thb_per_kwh": 3.7171},
+            {"to_kwh": 400,   "rate_thb_per_kwh": 4.2218},
+            {"to_kwh": null,  "rate_thb_per_kwh": 4.4217}
+          ]
+        },
+        "1.1.2": {
+          "name_en": "Residential Service — Normal Tariff (Progressive Rate, base usage >150 kWh/month)",
+          "name_th": "บ้านอยู่อาศัย อัตราปกติ (ผู้ใช้ไฟเกิน 150 หน่วย/เดือน)",
+          "category": "residential",
+          "metering": "energy_only",
+          "voltage_class": "low",
+          "service_charge_thb_per_month": 24.62,
+          "energy_brackets": [
+            {"to_kwh": 150,  "rate_thb_per_kwh": 3.2484},
+            {"to_kwh": 400,  "rate_thb_per_kwh": 4.2218},
+            {"to_kwh": null, "rate_thb_per_kwh": 4.4217}
+          ]
+        },
+        "2.1.1": {
+          "name_en": "Small General Service — Normal Tariff (12-24 kV)",
+          "name_th": "กิจการขนาดเล็ก อัตราปกติ (แรงดัน 12-24 kV)",
+          "category": "small_business",
+          "metering": "energy_only",
+          "voltage_class": "medium",
+          "service_charge_thb_per_month": 312.24,
+          "energy_brackets": [
+            {"to_kwh": null, "rate_thb_per_kwh": 3.9086}
+          ]
+        },
+        "2.1.2": {
+          "name_en": "Small General Service — Normal Tariff (<12 kV)",
+          "name_th": "กิจการขนาดเล็ก อัตราปกติ (แรงดันต่ำกว่า 12 kV)",
+          "category": "small_business",
+          "metering": "energy_only",
+          "voltage_class": "low",
+          "service_charge_thb_per_month": 33.29,
+          "energy_brackets": [
+            {"to_kwh": 150,  "rate_thb_per_kwh": 3.2484},
+            {"to_kwh": 400,  "rate_thb_per_kwh": 4.2218},
+            {"to_kwh": null, "rate_thb_per_kwh": 4.4217}
+          ]
+        },
+        "2.2.1": {
+          "name_en": "Small General Service — TOU Tariff (12-24 kV)",
+          "name_th": "กิจการขนาดเล็ก อัตรา TOU (แรงดัน 12-24 kV)",
+          "category": "small_business",
+          "metering": "tou",
+          "voltage_class": "medium",
+          "service_charge_thb_per_month": 312.24,
+          "tou_rates": {
+            "peak_thb_per_kwh": 5.1135,
+            "off_peak_thb_per_kwh": 2.6037,
+            "holiday_thb_per_kwh": 2.6037
+          }
+        },
+        "2.2.2": {
+          "name_en": "Small General Service — TOU Tariff (<12 kV)",
+          "name_th": "กิจการขนาดเล็ก อัตรา TOU (แรงดันต่ำกว่า 12 kV)",
+          "category": "small_business",
+          "metering": "tou",
+          "voltage_class": "low",
+          "service_charge_thb_per_month": 33.29,
+          "tou_rates": {
+            "peak_thb_per_kwh": 5.7982,
+            "off_peak_thb_per_kwh": 2.6369,
+            "holiday_thb_per_kwh": 2.6369
+          }
+        }
+      }
+    }
   }
 }

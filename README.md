@@ -13,11 +13,15 @@ Single canonical data source at `data/` shared across all language bindings.
 
 | language | status | tests |
 |----------|--------|-------|
-| Go       | v0.1.0 | 12 / 12 |
-| JS       | v0.1.0 | 14 / 14 |
+| Go       | v0.2.0 | 17 / 17 |
+| JS       | v0.2.0 | 19 / 19 |
 | Python   | planned | — |
 | Rust     | planned | — |
 | Dart     | planned | — |
+
+Supported utilities: **PEA** (provincial) and **MEA** (Bangkok metropolitan).
+Both utilities share the same ERC-set energy rates; service charges differ
+slightly for low-voltage small-business tariffs.
 
 ## What it computes
 
@@ -84,15 +88,20 @@ import (
 func main() {
     c, _ := tec.New()
 
-    // Residential 50 kWh, May 2026 BE (= 2569)
-    r, _ := c.CalculateNormal("1.1.1", 50, 2569, 5)
+    // Residential 50 kWh on PEA, May 2026 BE (= 2569)
+    r, _ := c.CalculateNormal(tec.UtilityPEA, "1.1.1", 50, 2569, 5)
     fmt.Printf("Total: %.2f THB\n", r.TotalRounded)
     // Total: 179.95 THB
 
-    // TOU small business <22 kV
-    r2, _ := c.CalculateTOU("2.2.2", 300, 700, 0, 2569, 5)
+    // TOU small business <22 kV on PEA
+    r2, _ := c.CalculateTOU(tec.UtilityPEA, "2.2.2", 300, 700, 0, 2569, 5)
     fmt.Printf("TOU total: %.2f THB\n", r2.TotalRounded)
     // TOU total: 4059.31 THB
+
+    // Same usage on MEA — service charge differs (33.29 vs 46.16)
+    r3, _ := c.CalculateNormal(tec.UtilityMEA, "2.1.2", 1000, 2569, 5)
+    fmt.Printf("MEA small biz: %.2f THB\n", r3.TotalRounded)
+    // MEA small biz: 4698.71 THB
 }
 ```
 
@@ -105,15 +114,20 @@ npm install @noomz/thai-electricity-calculator
 ```js
 import { calculateNormal, calculateTOU } from '@noomz/thai-electricity-calculator';
 
-const r = calculateNormal('1.1.1', 50, 2569, 5);
+const r = calculateNormal('PEA', '1.1.1', 50, 2569, 5);
 console.log(`Total: ${r.total_rounded_thb.toFixed(2)} THB`);
 // Total: 179.95 THB
 
-const r2 = calculateTOU('2.2.2',
+const r2 = calculateTOU('PEA', '2.2.2',
   { peakKWh: 300, offPeakKWh: 700, holidayKWh: 0 },
   2569, 5);
 console.log(`TOU total: ${r2.total_rounded_thb.toFixed(2)} THB`);
 // TOU total: 4059.31 THB
+
+// MEA equivalent — same energy rates, different service charge
+const r3 = calculateNormal('MEA', '2.1.2', 1000, 2569, 5);
+console.log(`MEA small biz: ${r3.total_rounded_thb.toFixed(2)} THB`);
+// MEA small biz: 4698.71 THB
 ```
 
 ## Testing

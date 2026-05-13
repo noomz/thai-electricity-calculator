@@ -2,6 +2,7 @@
   "name": "Residential 1.1.1, 500 kWh, May 2026",
   "description": "Heavy residential usage hitting all 7 brackets up to 100 units in top bracket",
   "input": {
+    "utility": "PEA",
     "tariff": "1.1.1",
     "units_kwh": 500,
     "year_be": 2569,

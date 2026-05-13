@@ -2,6 +2,7 @@
   "name": "Small Business 2.2.2 TOU (<22 kV), 300 peak + 700 off-peak, May 2026",
   "description": "TOU billing — peak/off-peak/holiday breakdown",
   "input": {
+    "utility": "PEA",
     "tariff": "2.2.2",
     "tou_input": {
       "peak_kwh": 300,

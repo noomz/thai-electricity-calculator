@@ -32,6 +32,7 @@ type TOUSchedule struct {
 }
 
 type Result struct {
+	Utility        string  `json:"utility"`
 	TariffID       string  `json:"tariff_id"`
 	YearBE         int     `json:"year_be"`
 	Month          int     `json:"month"`

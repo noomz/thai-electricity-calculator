@@ -15,6 +15,7 @@ type goldenCase struct {
 	Name        string `json:"name"`
 	Description string `json:"description"`
 	Input       struct {
+		Utility  string  `json:"utility"`
 		Tariff   string  `json:"tariff"`
 		UnitsKWh float64 `json:"units_kwh"`
 		YearBE   int     `json:"year_be"`
@@ -62,14 +63,17 @@ func TestGoldenFixtures(t *testing.T) {
 			if err := json.Unmarshal(b, &g); err != nil {
 				t.Fatalf("parse: %v", err)
 			}
+			if g.Input.Utility == "" {
+				t.Fatalf("fixture missing utility field")
+			}
 
 			var got *Result
 			if g.Input.TOUInput != nil {
-				got, err = c.CalculateTOU(g.Input.Tariff,
+				got, err = c.CalculateTOU(g.Input.Utility, g.Input.Tariff,
 					g.Input.TOUInput.Peak, g.Input.TOUInput.OffPeak, g.Input.TOUInput.Holiday,
 					g.Input.YearBE, g.Input.Month)
 			} else {
-				got, err = c.CalculateNormal(g.Input.Tariff, g.Input.UnitsKWh, g.Input.YearBE, g.Input.Month)
+				got, err = c.CalculateNormal(g.Input.Utility, g.Input.Tariff, g.Input.UnitsKWh, g.Input.YearBE, g.Input.Month)
 			}
 			if err != nil {
 				t.Fatalf("calc: %v", err)
@@ -91,6 +95,31 @@ func check(t *testing.T, name string, got, want float64) {
 	t.Helper()
 	if math.Abs(got-want) > tolerance {
 		t.Errorf("%s: got %.6f want %.6f (diff %.6f)", name, got, want, got-want)
+	}
+}
+
+func TestUtilities(t *testing.T) {
+	c, _ := New()
+	utils := c.ListUtilities()
+	if len(utils) != 2 {
+		t.Errorf("expected 2 utilities, got %d", len(utils))
+	}
+	for _, want := range []string{UtilityPEA, UtilityMEA} {
+		if _, ok := c.Utility(want); !ok {
+			t.Errorf("utility %s not found", want)
+		}
+	}
+}
+
+func TestServiceChargeDelta(t *testing.T) {
+	c, _ := New()
+	pea, _ := c.Tariff(UtilityPEA, "2.1.2")
+	mea, _ := c.Tariff(UtilityMEA, "2.1.2")
+	if pea.ServiceCharge != 46.16 {
+		t.Errorf("PEA 2.1.2 service want 46.16 got %.2f", pea.ServiceCharge)
+	}
+	if mea.ServiceCharge != 33.29 {
+		t.Errorf("MEA 2.1.2 service want 33.29 got %.2f", mea.ServiceCharge)
 	}
 }
 
@@ -136,16 +165,23 @@ func TestTOUClassification(t *testing.T) {
 	}
 }
 
+func TestUnknownUtility(t *testing.T) {
+	c, _ := New()
+	if _, err := c.CalculateNormal("EGAT", "1.1.1", 100, 2569, 5); err == nil {
+		t.Errorf("expected error for unknown utility")
+	}
+}
+
 func TestUnknownTariff(t *testing.T) {
 	c, _ := New()
-	if _, err := c.CalculateNormal("999.9.9", 100, 2569, 5); err == nil {
+	if _, err := c.CalculateNormal(UtilityPEA, "999.9.9", 100, 2569, 5); err == nil {
 		t.Errorf("expected error for unknown tariff")
 	}
 }
 
 func TestTOUOnNormalTariffRejected(t *testing.T) {
 	c, _ := New()
-	if _, err := c.CalculateTOU("1.1.1", 100, 100, 0, 2569, 5); err == nil {
+	if _, err := c.CalculateTOU(UtilityPEA, "1.1.1", 100, 100, 0, 2569, 5); err == nil {
 		t.Errorf("expected error using TOU on normal tariff")
 	}
 }

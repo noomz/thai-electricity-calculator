@@ -5,6 +5,38 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/).
 
+## [0.2.0] — 2026-05-13
+
+### Added
+
+- **MEA support.** Tariffs now keyed by utility (PEA or MEA). Both utilities
+  share ERC-set energy rates, but MEA's low-voltage small-business service
+  charge (33.29 THB/mo) differs from PEA's (46.16 THB/mo), and the medium /
+  low voltage threshold differs (MEA 12 kV vs PEA 22 kV).
+- Two new golden fixtures (`07_mea_smallbiz_1000kwh.json`,
+  `08_mea_smallbiz_tou.json`) demonstrating utility differentiation.
+
+### Changed (breaking)
+
+- `Calculator.CalculateNormal(utility, tariffID, kwh, year, month)` —
+  now requires `utility` as the first argument. Same for `CalculateTOU` and
+  `Tariff` / `ListTariffs` accessors.
+- JS API: `calculateNormal(utility, tariffId, kwh, year, month)` etc.
+- `Result` struct gains a `Utility` / `utility` field.
+- Data schema bumped to `2.0.0` — tariffs nested under `utilities.{PEA,MEA}`.
+
+### Migration from 0.1.0
+
+```diff
+-c.CalculateNormal("1.1.1", 50, 2569, 5)
++c.CalculateNormal(tec.UtilityPEA, "1.1.1", 50, 2569, 5)
+```
+
+```diff
+-calculateNormal('1.1.1', 50, 2569, 5)
++calculateNormal('PEA', '1.1.1', 50, 2569, 5)
+```
+
 ## [0.1.0] — 2026-05-13
 
 ### Added

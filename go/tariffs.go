@@ -9,10 +9,25 @@ import (
 //go:embed internal/data/tariffs.json internal/data/ft-history.json
 var dataFS embed.FS
 
+type VoltageThresholds struct {
+	MediumKVMin float64 `json:"medium_kv_min"`
+	MediumKVMax float64 `json:"medium_kv_max"`
+	LowKVMax    float64 `json:"low_kv_max"`
+}
+
+type Utility struct {
+	NameEN            string             `json:"name_en"`
+	NameTH            string             `json:"name_th"`
+	ServiceAreaEN     string             `json:"service_area_en"`
+	ServiceAreaTH     string             `json:"service_area_th"`
+	VoltageThresholds VoltageThresholds  `json:"voltage_thresholds"`
+	Tariffs           map[string]Tariff  `json:"tariffs"`
+}
+
 type tariffsFile struct {
-	VAT     float64           `json:"vat"`
-	Tariffs map[string]Tariff `json:"tariffs"`
-	TOU     TOUSchedule       `json:"tou_schedule"`
+	VAT       float64            `json:"vat"`
+	TOU       TOUSchedule        `json:"tou_schedule"`
+	Utilities map[string]Utility `json:"utilities"`
 }
 
 func loadTariffs() (*tariffsFile, error) {

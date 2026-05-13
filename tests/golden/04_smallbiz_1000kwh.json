@@ -2,6 +2,7 @@
   "name": "Small Business 2.1.2 (<22 kV), 1000 kWh, May 2026",
   "description": "Small business hitting all 3 brackets, heavy 600 kWh in top tier",
   "input": {
+    "utility": "PEA",
     "tariff": "2.1.2",
     "units_kwh": 1000,
     "year_be": 2569,

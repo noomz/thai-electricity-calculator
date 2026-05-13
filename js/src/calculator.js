@@ -4,16 +4,17 @@ import { round2 } from './round.js';
 
 /**
  * Compute a non-TOU bill (progressive or flat tariff).
+ * @param {string} utility   "PEA" or "MEA"
  * @param {string} tariffId  e.g. "1.1.1", "2.1.2"
  * @param {number} kwh       total consumption in kWh
  * @param {number} yearBE    Buddhist Era year (CE + 543)
  * @param {number} month     1..12
  */
-export function calculateNormal(tariffId, kwh, yearBE, month) {
-  const t = getTariff(tariffId);
-  if (!t) throw new Error(`unknown tariff: ${tariffId}`);
+export function calculateNormal(utility, tariffId, kwh, yearBE, month) {
+  const t = getTariff(utility, tariffId);
+  if (!t) throw new Error(`unknown tariff: ${utility}/${tariffId}`);
   if (t.metering !== 'energy_only') {
-    throw new Error(`tariff ${tariffId} is ${t.metering}; use calculateTOU`);
+    throw new Error(`tariff ${utility}/${tariffId} is ${t.metering}; use calculateTOU`);
   }
   if (kwh < 0) throw new Error('kwh must be >= 0');
 
@@ -28,6 +29,7 @@ export function calculateNormal(tariffId, kwh, yearBE, month) {
   const total = preVAT + vat;
 
   return {
+    utility,
     tariff_id: tariffId,
     year_be: yearBE,
     month,
@@ -45,13 +47,13 @@ export function calculateNormal(tariffId, kwh, yearBE, month) {
 
 /**
  * Compute a TOU bill with peak / off-peak / holiday kWh splits.
- * Holiday units are billed at the off-peak rate per the PEA schedule.
+ * Holiday units are billed at the off-peak rate per PEA/MEA schedule.
  */
-export function calculateTOU(tariffId, { peakKWh = 0, offPeakKWh = 0, holidayKWh = 0 }, yearBE, month) {
-  const t = getTariff(tariffId);
-  if (!t) throw new Error(`unknown tariff: ${tariffId}`);
+export function calculateTOU(utility, tariffId, { peakKWh = 0, offPeakKWh = 0, holidayKWh = 0 }, yearBE, month) {
+  const t = getTariff(utility, tariffId);
+  if (!t) throw new Error(`unknown tariff: ${utility}/${tariffId}`);
   if (t.metering !== 'tou' || !t.tou_rates) {
-    throw new Error(`tariff ${tariffId} is not TOU; use calculateNormal`);
+    throw new Error(`tariff ${utility}/${tariffId} is not TOU; use calculateNormal`);
   }
   if (peakKWh < 0 || offPeakKWh < 0 || holidayKWh < 0) {
     throw new Error('kwh values must be >= 0');
@@ -73,6 +75,7 @@ export function calculateTOU(tariffId, { peakKWh = 0, offPeakKWh = 0, holidayKWh
   const total = preVAT + vat;
 
   return {
+    utility,
     tariff_id: tariffId,
     year_be: yearBE,
     month,

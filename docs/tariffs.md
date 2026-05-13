@@ -4,8 +4,24 @@ All rates in this document are sourced from official ERC notifications
 (ประกาศคณะกรรมการกำกับกิจการพลังงาน เรื่อง อัตราค่าไฟฟ้า) and are released as
 public regulatory data under CC0-1.0 per Thai Copyright Act §7(3).
 
-Numerical values are verified against PEA's public estimator at
-`https://eservice.pea.co.th/EstimateBill/`.
+Numerical values are verified against:
+- PEA's public estimator at `https://eservice.pea.co.th/EstimateBill/`
+- MEA's tariff schedule at `https://www.mea.or.th/our-services/tariff-calculation/other`
+
+## Utilities
+
+| utility | code | service area | medium-voltage class | low-voltage class |
+|---------|------|--------------|----------------------|-------------------|
+| Provincial Electricity Authority (การไฟฟ้าส่วนภูมิภาค) | PEA | Outside Bangkok metro | 22-33 kV | <22 kV |
+| Metropolitan Electricity Authority (การไฟฟ้านครหลวง) | MEA | Bangkok, Nonthaburi, Samut Prakan | 12-24 kV | <12 kV |
+
+Both utilities use **identical ERC-set energy rates** for the same tariff
+type. Service charges are identical for residential and medium-voltage
+small business, but **differ for low-voltage small business**:
+
+| tariff | PEA service | MEA service |
+|--------|-------------|-------------|
+| 2.1.2 / 2.2.2 (low-V small biz) | 46.16 | **33.29** |
 
 ## Supported tariff types (v0.1.0)
 

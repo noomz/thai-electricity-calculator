@@ -8,6 +8,10 @@ import {
   calculateTOU,
   lookupFT,
   isPeak,
+  listUtilities,
+  getTariff,
+  UTILITY_PEA,
+  UTILITY_MEA,
 } from '../src/index.js';
 
 const here = dirname(fileURLToPath(import.meta.url));
@@ -29,13 +33,14 @@ for (const file of fixtures) {
   test(`golden ${file}`, () => {
     const g = JSON.parse(readFileSync(join(goldenDir, file), 'utf-8'));
     const i = g.input;
+    assert.ok(i.utility, `fixture ${file} missing utility`);
     const got = i.tou_input
-      ? calculateTOU(i.tariff, {
+      ? calculateTOU(i.utility, i.tariff, {
           peakKWh: i.tou_input.peak_kwh,
           offPeakKWh: i.tou_input.off_peak_kwh,
           holidayKWh: i.tou_input.holiday_kwh,
         }, i.year_be, i.month)
-      : calculateNormal(i.tariff, i.units_kwh, i.year_be, i.month);
+      : calculateNormal(i.utility, i.tariff, i.units_kwh, i.year_be, i.month);
 
     near(got.energy_charge_thb, g.expected.energy_charge_thb, 'energy');
     near(got.service_charge_thb, g.expected.service_charge_thb, 'service');
@@ -47,6 +52,16 @@ for (const file of fixtures) {
     near(got.total_rounded_thb, g.expected.total_rounded_thb, 'rounded');
   });
 }
+
+test('listUtilities returns PEA and MEA', () => {
+  const utils = listUtilities().sort();
+  assert.deepEqual(utils, ['MEA', 'PEA']);
+});
+
+test('service charge diff — PEA 2.1.2 = 46.16, MEA 2.1.2 = 33.29', () => {
+  assert.equal(getTariff(UTILITY_PEA, '2.1.2').service_charge_thb_per_month, 46.16);
+  assert.equal(getTariff(UTILITY_MEA, '2.1.2').service_charge_thb_per_month, 33.29);
+});
 
 test('FT lookup residential May 2026 BE 2569', () => {
   const ft = lookupFT(2569, 5, true);
@@ -63,7 +78,6 @@ test('FT unknown month returns null', () => {
 });
 
 test('TOU classification — Wed 10:00 Thai = peak', () => {
-  // Wed 2026-05-13 10:00 ICT = 2026-05-13 03:00 UTC
   const t = new Date(Date.UTC(2026, 4, 13, 3, 0, 0));
   assert.equal(isPeak(t), true);
 });
@@ -78,10 +92,14 @@ test('TOU classification — Sat 14:00 Thai = off (weekend)', () => {
   assert.equal(isPeak(t), false);
 });
 
+test('unknown utility rejected', () => {
+  assert.throws(() => calculateNormal('EGAT', '1.1.1', 100, 2569, 5), /unknown tariff/);
+});
+
 test('unknown tariff rejected', () => {
-  assert.throws(() => calculateNormal('999.9.9', 100, 2569, 5), /unknown tariff/);
+  assert.throws(() => calculateNormal(UTILITY_PEA, '999.9.9', 100, 2569, 5), /unknown tariff/);
 });
 
 test('TOU on normal tariff rejected', () => {
-  assert.throws(() => calculateTOU('1.1.1', { peakKWh: 100 }, 2569, 5), /not TOU/);
+  assert.throws(() => calculateTOU(UTILITY_PEA, '1.1.1', { peakKWh: 100 }, 2569, 5), /not TOU/);
 });

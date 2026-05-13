@@ -2,12 +2,27 @@ import { tariffsFile } from './data.js';
 
 export const VAT_RATE = tariffsFile.vat;
 
-export function getTariff(id) {
-  return tariffsFile.tariffs[id] ?? null;
+export const UTILITY_PEA = 'PEA';
+export const UTILITY_MEA = 'MEA';
+
+export function listUtilities() {
+  return Object.keys(tariffsFile.utilities);
 }
 
-export function listTariffs() {
-  return Object.keys(tariffsFile.tariffs);
+export function getUtility(code) {
+  return tariffsFile.utilities[code] ?? null;
+}
+
+export function getTariff(utility, id) {
+  const u = tariffsFile.utilities[utility];
+  if (!u) return null;
+  return u.tariffs[id] ?? null;
+}
+
+export function listTariffs(utility) {
+  const u = tariffsFile.utilities[utility];
+  if (!u) return [];
+  return Object.keys(u.tariffs);
 }
 
 /**
